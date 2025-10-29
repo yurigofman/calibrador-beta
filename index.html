@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calibrador de Equilíbrio de Vida</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <h1>Calibrador de Equilíbrio de Vida</h1>
+      <p>
+        Clique em uma esfera ou em um card para responder as perguntas e descobrir como está o seu equilíbrio nas três áreas principais da vida.
+      </p>
+    </header>
+
+    <main class="conteudo">
+      <section class="painel-3d" aria-label="Visualização interativa">
+        <div id="threejs-canvas" aria-hidden="true" data-min-height="360"></div>
+        <div class="painel-3d__fallback">
+          <button class="card" data-formulario="formularioEmocional">Emocional</button>
+          <button class="card" data-formulario="formularioSaude">Saúde</button>
+          <button class="card" data-formulario="formularioDesenvolvimento">Desenvolvimento</button>
+        </div>
+      </section>
+
+      <section class="formularios" aria-live="polite">
+        <article id="formularioEmocional" class="formulario" hidden>
+          <header class="formulario__cabecalho">
+            <h2>Emocional</h2>
+            <button class="formulario__fechar" type="button" aria-label="Fechar formulário de emocional">×</button>
+          </header>
+          <p class="formulario__descricao">
+            Avalie como você se sente em cada item arrastando o controle para a posição desejada.
+          </p>
+          <form>
+            <ul class="perguntas">
+              <li class="pergunta">
+                <label for="emocional1">Relação consigo mesmo (-10: Me desprezo, 0: Em harmonia, 10: Focado em mim e egoísta)</label>
+                <div class="controle">
+                  <input id="emocional1" type="range" min="-10" max="10" value="0" />
+                  <output for="emocional1">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="emocional2">Relação com os outros (-10: Odeio gente, 0: Aprendi a me posicionar, 10: Vivo em função dos outros)</label>
+                <div class="controle">
+                  <input id="emocional2" type="range" min="-10" max="10" value="0" />
+                  <output for="emocional2">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="emocional3">Relacionamento amoroso (-10: Pânico de me relacionar, 0: Em paz com meu coração, 10: Sou de todo mundo)</label>
+                <div class="controle">
+                  <input id="emocional3" type="range" min="-10" max="10" value="0" />
+                  <output for="emocional3">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="emocional4">Inteligência emocional (-10: Perco o controle, 0: Mantenho a calma, 10: Imune a sentimentos)</label>
+                <div class="controle">
+                  <input id="emocional4" type="range" min="-10" max="10" value="0" />
+                  <output for="emocional4">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="emocional5">Tempo para quem amo (-10: Não tenho tempo, 0: Ajusto tempo de qualidade, 10: Não me deixe sozinho)</label>
+                <div class="controle">
+                  <input id="emocional5" type="range" min="-10" max="10" value="0" />
+                  <output for="emocional5">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="emocional6">Tempo comigo mesmo (-10: Nunca paro, 0: Medito e leio, 10: Não saio do meu quarto)</label>
+                <div class="controle">
+                  <input id="emocional6" type="range" min="-10" max="10" value="0" />
+                  <output for="emocional6">0</output>
+                </div>
+              </li>
+            </ul>
+            <button class="botao-media" type="button">Ver média</button>
+            <p class="resultado" role="status"></p>
+          </form>
+        </article>
+
+        <article id="formularioSaude" class="formulario" hidden>
+          <header class="formulario__cabecalho">
+            <h2>Saúde</h2>
+            <button class="formulario__fechar" type="button" aria-label="Fechar formulário de saúde">×</button>
+          </header>
+          <p class="formulario__descricao">
+            Ajuste cada controle para refletir como você enxerga sua saúde neste momento.
+          </p>
+          <form>
+            <ul class="perguntas">
+              <li class="pergunta">
+                <label for="saude2">Alimentação (-10: Só como junk food, 0: Alimentação equilibrada, 10: Obsessivo com dieta)</label>
+                <div class="controle">
+                  <input id="saude2" type="range" min="-10" max="10" value="0" />
+                  <output for="saude2">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="saude3">Sono (-10: Durmo muito pouco, 0: Durmo o necessário, 10: Durmo demais)</label>
+                <div class="controle">
+                  <input id="saude3" type="range" min="-10" max="10" value="0" />
+                  <output for="saude3">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="saude4">Mental (-10: Muito estressado, 0: Em equilíbrio, 10: Desconectado da realidade)</label>
+                <div class="controle">
+                  <input id="saude4" type="range" min="-10" max="10" value="0" />
+                  <output for="saude4">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="saude5">Disposição física (-10: Sempre cansado, 0: Disposição adequada, 10: Excesso de energia)</label>
+                <div class="controle">
+                  <input id="saude5" type="range" min="-10" max="10" value="0" />
+                  <output for="saude5">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="saude6">Cuidados médicos (-10: Negligencio saúde, 0: Cuido bem da saúde, 10: Hipocondríaco)</label>
+                <div class="controle">
+                  <input id="saude6" type="range" min="-10" max="10" value="0" />
+                  <output for="saude6">0</output>
+                </div>
+              </li>
+            </ul>
+            <button class="botao-media" type="button">Ver média</button>
+            <p class="resultado" role="status"></p>
+          </form>
+        </article>
+
+        <article id="formularioDesenvolvimento" class="formulario" hidden>
+          <header class="formulario__cabecalho">
+            <h2>Desenvolvimento Pessoal</h2>
+            <button class="formulario__fechar" type="button" aria-label="Fechar formulário de desenvolvimento pessoal">×</button>
+          </header>
+          <p class="formulario__descricao">
+            Considere como você enxerga o momento atual em cada aspecto abaixo.
+          </p>
+          <form>
+            <ul class="perguntas">
+              <li class="pergunta">
+                <label for="desenvolvimento1">Profissional (-10: Odeio meu trabalho, 0: Satisfeito com o trabalho, 10: Trabalho é minha vida)</label>
+                <div class="controle">
+                  <input id="desenvolvimento1" type="range" min="-10" max="10" value="0" />
+                  <output for="desenvolvimento1">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="desenvolvimento2">Espiritualidade (-10: Descrente, 0: Espiritualidade equilibrada, 10: Dogmático)</label>
+                <div class="controle">
+                  <input id="desenvolvimento2" type="range" min="-10" max="10" value="0" />
+                  <output for="desenvolvimento2">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="desenvolvimento3">Diálogo interno (-10: Autocrítico, 0: Autoconsciente, 10: Autoengano)</label>
+                <div class="controle">
+                  <input id="desenvolvimento3" type="range" min="-10" max="10" value="0" />
+                  <output for="desenvolvimento3">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="desenvolvimento4">Organização (-10: Desorganizado, 0: Bem organizado, 10: Obsessivo com ordem)</label>
+                <div class="controle">
+                  <input id="desenvolvimento4" type="range" min="-10" max="10" value="0" />
+                  <output for="desenvolvimento4">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="desenvolvimento5">Finanças (-10: Descontrolado financeiramente, 0: Finanças equilibradas, 10: Obcecado por dinheiro)</label>
+                <div class="controle">
+                  <input id="desenvolvimento5" type="range" min="-10" max="10" value="0" />
+                  <output for="desenvolvimento5">0</output>
+                </div>
+              </li>
+              <li class="pergunta">
+                <label for="desenvolvimento6">Autoconfiança (-10: Inseguro, 0: Confiança equilibrada, 10: Arrogante)</label>
+                <div class="controle">
+                  <input id="desenvolvimento6" type="range" min="-10" max="10" value="0" />
+                  <output for="desenvolvimento6">0</output>
+                </div>
+              </li>
+            </ul>
+            <button class="botao-media" type="button">Ver média</button>
+            <p class="resultado" role="status"></p>
+          </form>
+        </article>
+      </section>
+    </main>
+
+    <script src="three.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
